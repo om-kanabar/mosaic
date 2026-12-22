@@ -7,7 +7,7 @@ D = \{x^{(1)}, x^{(2)}, \dots, x^{(n)}\}
 x^{(m)} = (\mathbf{x}_1^{(m)}, \mathbf{x}_2^{(m)}, \dots, \mathbf{x}_T^{(m)})
 ```
 ```math
-\mathbf{x}_p^{(m)} \in \mathbb{R}^d, \text{ where } d \ge 2
+\mathbf{x}_p^{(m)} \in \mathbb{R}^d, \text{ where } d \ge 1
 ```
 ```math
 \mathbf{X}_w = \{\mathbf{x}_w^{(1)}, \mathbf{x}_w^{(2)}, \dots , \mathbf{x}_w^{(n)}\}, \text{ where } 1 \le w \le T
@@ -37,5 +37,5 @@ M_p(\mathbf{y}) = \frac{\sum_{g=1}^{n}w_g K(\mathbf{y}, \mathbf{x}_p^{(g)})}{\su
 \mathbf{z}_p^{(j)} \sim M_p, \text{ where } 2 \le p \le T
 ```
 ```math
-z^{(j)} = [\mathbf{z}_1^{(j)}, \mathbf{z}_2^{(j)}, \dots, \mathbf{z}_T^{(j)}]
+z^{(j)} = (\mathbf{z}_1^{(j)}, \mathbf{z}_2^{(j)}, \dots, \mathbf{z}_T^{(j)})
 ```
