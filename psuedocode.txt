@@ -1,4 +1,0 @@
-(c) Om Kanabar 2026
-
-function get_first_point
-    
