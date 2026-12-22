@@ -14,3 +14,6 @@ Mosaic will solve this for a couple of reasons:
 1. It Will Be cheap to run since it is pretty lightweight
 2. It will be easy to use current data to synthesize new data so it seems like everything is from the same dataset. 
 spo
+
+### Stats
+![Time Spent](https://hackatime.hackclub.com/api/v1/badge/U09MQ8PKNMU/repo/om-kanabar/mosaic)
