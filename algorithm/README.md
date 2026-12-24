@@ -4,6 +4,9 @@ Copyright (c) 2026 Om Kanabar. See the License file within this folder for more 
 
 ## Overview
 
+All files use variable and function names based on the mathematical formulation of the algorithm. See docs/definitions.md for the definitions and notation of each variable.
+
+
 This directory contains the open-source implementation of the Mosaic time-series data augmentation algorithm.
 
 Mosaic generates synthetic time-series samples by learning statistical patterns from existing data and sampling new sequences while preserving important temporal characteristics. To see the exact mathematical definition look at [mosaic/docs/algorithim.md](../docs/algorithim.md)
