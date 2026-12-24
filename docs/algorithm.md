@@ -1,7 +1,7 @@
 <!-- (c) Om Kanabar 2026 -->
 
 ```math
-D = \{x^{(1)}, x^{(2)}, \dots, x^{(n)}\}
+D = \{x^{(1)}, x^{(2)}, \dots, x^{(n)}\}, \text{i.e, } D \in \mathbb{R}^{n \times T \times d}
 ```
 ```math
 x^{(m)} = (\mathbf{x}_1^{(m)}, \mathbf{x}_2^{(m)}, \dots, \mathbf{x}_T^{(m)})
@@ -16,7 +16,7 @@ x^{(m)} = (\mathbf{x}_1^{(m)}, \mathbf{x}_2^{(m)}, \dots, \mathbf{x}_T^{(m)})
 \mathbf{z}_1^{(j)} \sim \text{Uniform}(\mathbf{X}_1)
 ```
 ```math
-b = \begin{cases} b_r & \text{if the researcher provides a bandwidth, } b_r \\ \sigma & \text{otherwise} \\ \end{cases}
+b = \begin{cases} b_r & \text{if the researcher provides a bandwidth, } b_r, \text{where } b_r \in \mathbb{R}_{> 0} \\ \sigma & \text{otherwise} \\ \end{cases}
 ```
 ```math
 d_m = ||\mathbf{z}_{p-1}^{(j)} - \mathbf{x}_{p-1}^{(m)}||_2
@@ -25,7 +25,7 @@ d_m = ||\mathbf{z}_{p-1}^{(j)} - \mathbf{x}_{p-1}^{(m)}||_2
 w_m = \exp \left(-\frac{d_m^2}{2b^2}\right)
 ```
 ```math
-\mathbf{y} \in \mathbb{R}^d`
+\mathbf{y} \in \mathbb{R}^d
 ```
 ```math
 K(\mathbf{y}, \mathbf{x}_p^{(m)}) = \frac{1}{(2 \pi b^2)^{d/2}} \exp \left(-\frac{||\mathbf{y} - \mathbf{x}_{p}^{(m)}||_2^2}{2b^2}\right)
