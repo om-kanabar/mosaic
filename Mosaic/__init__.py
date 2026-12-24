@@ -1,2 +1,2 @@
 from .mosaic import Mosaic
-__all__ = ["mosaic"]
+__all__ = ["Mosaic"]

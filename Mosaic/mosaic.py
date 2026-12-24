@@ -4,15 +4,16 @@
 
 from .validation import validate_input
 import numpy as np
+from scipy.special import logsumexp
 
 def Mosaic(D, dimensions, n_samples = 100, T = None, bandwidth = None, random_seed = None, save_seed = False):
-    T = validate_input(D, dimensions, n_samples, T, bandwidth)
     if random_seed is None: 
         random_seed = np.random.SeedSequence().entropy
 
+    T = validate_input(D, dimensions, n_samples, T, bandwidth, random_seed)
+
     # This is for reproducibility 
     rng = np.random.default_rng(random_seed)
-
     D = np.asarray(D, dtype=float)
     if D.ndim != 3:
         raise ValueError("D must have shape (n, T, d)")
@@ -39,18 +40,23 @@ def Mosaic(D, dimensions, n_samples = 100, T = None, bandwidth = None, random_se
             else:
                 current_bandwidth = np.std(d_m)
 
+            print(current_bandwidth)
+
             if current_bandwidth == 0:
                 z_p = X[p][0]
                 z.append(z_p)
                 continue
             
-            w_m = []
+            log_w_m = []
 
             for distance in d_m:
-                w_m.append(np.exp(-(distance**2) / (2 * bandwidth**2)))
- 
-            w_m = np.array(w_m)
-            w_m = w_m/np.sum(w_m)
+                log_w_m.append(-(distance**2) / (2 * current_bandwidth**2))
+
+            log_w_m = np.array(log_w_m)
+
+            log_w_m -= logsumexp(log_w_m)
+
+            w_m = np.exp(log_w_m)
 
             m = rng.choice(len(w_m), p=w_m)
 
