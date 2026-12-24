@@ -13,6 +13,7 @@ def Mosaic(D, dimensions, n_samples = 100, T = None, bandwidth = None, random_se
     T = validate_input(D, dimensions, n_samples, T, bandwidth, random_seed)
 
     # This is for reproducibility 
+    
     rng = np.random.default_rng(random_seed)
     D = np.asarray(D, dtype=float)
     if D.ndim != 3:
