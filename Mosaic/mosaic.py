@@ -40,8 +40,6 @@ def Mosaic(D, dimensions, n_samples = 100, T = None, bandwidth = None, random_se
             else:
                 current_bandwidth = np.std(d_m)
 
-            print(current_bandwidth)
-
             if current_bandwidth == 0:
                 z_p = X[p][0]
                 z.append(z_p)
