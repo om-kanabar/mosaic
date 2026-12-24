@@ -1,0 +1,1 @@
+This folder's purpose is to verify if Mosiac is working correctly.
