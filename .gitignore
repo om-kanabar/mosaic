@@ -18,3 +18,18 @@ __pycache__/
 # Datasets
 experiments/SonyAIBO/Data/*
 !experiments/SonyAIBO/Data/README.md
+
+# Weights and individual results. These can be requested by emailing the researcher
+
+experiments/SonyAIBO/**/results.json
+
+experiments/SonyAIBO/15-trials-sweep-b_stdev_1.25-0.05-samples-0.1-2/**
+!experiments/SonyAIBO/15-trials-sweep-b_stdev_1.25-0.05-samples-0.1-2/grid_results.json
+
+experiments/SonyAIBO/initial-sweep-3-trials-small-bandwidths/**
+!experiments/SonyAIBO/initial-sweep-3-trials-small-bandwidths/grid_results.json
+
+experiments/SonyAIBO/experiments/**
+!experiments/SonyAIBO/experiments/grid_results.json
+
+results.json
