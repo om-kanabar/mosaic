@@ -1,0 +1,25 @@
+{
+    "trial": "0.9-0.5-4",
+    "seed": 1078569200,
+    "dataset": {
+        "name": "SonyAIBORobotSurface2",
+        "train_samples": 27,
+        "test_samples": 953,
+        "augmented_train_samples": 41
+    },
+    "training": {
+        "epochs": 50,
+        "batch_size": 8,
+        "optimizer": "Adam",
+        "model": "TimeSeriesCNN"
+    },
+    "augmentation": {
+        "method": "Mosaic",
+        "synthetic_samples": 14
+    },
+    "results": {
+        "mosaic_accuracy": 0.8478488982161595,
+        "baseline_accuracy": 0.844700944386149,
+        "difference": 0.0031479538300105414
+    }
+}
