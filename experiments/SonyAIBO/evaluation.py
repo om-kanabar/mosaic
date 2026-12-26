@@ -1,0 +1,65 @@
+# Copyright (c) 2026 Om Kanabar
+
+import matplotlib.pyplot as plt
+from .testing import eval_mosaic
+import numpy as np
+import json
+from collections import defaultdict
+import time
+
+start = time.perf_counter()
+
+bandwidths = [None, 0.01, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15, 1.2, 1.25]
+# bandwidths = [None, 0.05, 0.1, 0.2, 0.5, 1, 2]
+samples = [0.1, 0.2, 0.25, 0.5, 1, 1.5, 2]
+
+results = []
+
+for i in bandwidths:
+    for j in samples:
+        for k in range(1, 4):
+            result = eval_mosaic(i, j, run=f"{i}-{j}-{k}")
+            results.append({"bandwidth": i, "sample_multiplier": j, "trial": k, **result})
+
+groups = defaultdict(list)
+
+for r in results:
+    key = (r["bandwidth"], r["sample_multiplier"])
+
+    groups[key].append(
+        r["results"]["difference"]
+    )
+
+summary = []
+
+for key, diffs in groups.items():
+    summary.append({
+        "bandwidth": key[0],
+        "sample_multiplier": key[1],
+        "mean": np.mean(diffs),
+        "std": np.std(diffs, ddof=1),
+        "min": np.min(diffs),
+        "max": np.max(diffs)
+    })
+
+summary.sort(
+    key=lambda x: x["mean"],
+    reverse=True
+)
+
+for row in summary:
+    print(
+        f"{str(row['bandwidth']):>5} "
+        f"{row['sample_multiplier']:>4} "
+        f"{row['mean']:.4f} ± {row['std']:.4f}"
+    )
+
+best = max(summary, key=lambda x: x["mean"])
+
+print(best)
+
+with open("grid_results.json", "w") as f:
+    json.dump(summary, f, indent=4)
+
+end = time.perf_counter()
+print(f"Elapsed time: {end - start:.4f} seconds")

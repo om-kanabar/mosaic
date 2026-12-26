@@ -9,6 +9,9 @@ __pycache__/
 # Testing
 .pytest_cache/
 
+# Model Weights
+*.pth
+
 # OS files
 .DS_Store
 
