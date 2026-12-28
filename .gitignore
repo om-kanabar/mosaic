@@ -29,7 +29,22 @@ experiments/SonyAIBO/15-trials-sweep-b_stdev_1.25-0.05-samples-0.1-2/**
 experiments/SonyAIBO/initial-sweep-3-trials-small-bandwidths/**
 !experiments/SonyAIBO/initial-sweep-3-trials-small-bandwidths/grid_results.json
 
+
+experiments/SonyAIBO/elim-quarters/**
+!experiments/SonyAIBO/ielim-quarters/grid_results.json
+
+experiments/SonyAIBO/elim-quarters/**
+!experiments/SonyAIBO/ielim-quarters/grid_results.json
+
+experiments/SonyAIBO/elim-semis/**
+!experiments/SonyAIBO/ielim-semis/grid_results.json
+
+
+experiments/SonyAIBO/elim-finals/**
+!experiments/SonyAIBO/ielim-finals/grid_results.json
+
 experiments/SonyAIBO/experiments/**
 !experiments/SonyAIBO/experiments/grid_results.json
 
 results.json
+experiments/SonyAIBO/experiments.zip

@@ -3,15 +3,17 @@
 import secrets
 from pathlib import Path
 import numpy as np
-from mosaic import Mosaic
+from Mosaic import Mosaic
 import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 import json
 # import matplotlib.pyplot as plt
 
-def _select_seed():
-    seed = secrets.randbits(31)
+def _select_seed(seed = None):
+    if seed is None:
+        seed = secrets.randbits(31)
+
     np.random.seed(seed)
     torch.manual_seed(seed)
    
@@ -256,12 +258,15 @@ def _create_results(trial, seed, augment_accuracy, reg_accuracy, train_samples, 
 #     plt.ylabel("Value")
 #     plt.legend()
 
-def eval_mosaic(bandwidth, percentage, run = None):
+def eval_mosaic(bandwidth, percentage, run = None, seed = None):
 
     if run is None:
         run = input("Trial number ")
 
-    seed = _select_seed()
+    if seed is None:
+        seed = _select_seed()
+    else:
+        seed = _select_seed(seed)
         
     cwd = Path(__file__).parent
 
