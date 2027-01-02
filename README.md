@@ -30,3 +30,11 @@ spo
 
 ### Stats
 ![Time Spent](https://hackatime.hackclub.com/api/v1/badge/U09MQ8PKNMU/repo/om-kanabar/mosaic)
+
+## Third-Party Datasets
+
+Mosaic does **not** include, own, or claim ownership of any third-party datasets used for benchmarking or experimentation.
+
+Datasets must be obtained from their original sources and are subject to their respective licenses and terms of use. Copyright for all datasets remains with their respective copyright holders.
+
+The author(s) of Mosaic provide only compatibility with these datasets and do not redistribute them.

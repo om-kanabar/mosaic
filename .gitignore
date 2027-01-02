@@ -19,6 +19,9 @@ __pycache__/
 experiments/SonyAIBO/Data/*
 !experiments/SonyAIBO/Data/README.md
 
+experiments/TokaMark-mosaic/Data/*
+!experiments/TokaMark-mosaic/Data/README.md
+
 # Weights and individual results. These can be requested by emailing the researcher
 
 experiments/SonyAIBO/**/results.json
@@ -48,3 +51,18 @@ experiments/SonyAIBO/experiments/**
 
 results.json
 experiments/SonyAIBO/experiments.zip
+
+tokamark_baseline
+
+gr.json
+
+*.zarr
+
+experiments/Wafer/Data/*
+!experiments/Wafer/Data/README.md
+!experiments/Wafer/Data/Wafer.txt
+
+experiments/Wafer/experiments/*
+
+experiments/Chinatown/Data/*
+!experiments/Chinatown/Data/README.md

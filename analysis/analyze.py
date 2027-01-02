@@ -17,6 +17,7 @@ import pandas as pd
 import time
 import matplotlib.pyplot as plt
 import ptitprince as pt
+from experiments.Wafer import testing as wafer_testing
 from experiments.SonyAIBO import testing as aibo_testing
 from pathlib import Path
 from sklearn.metrics import pairwise_distances
@@ -29,7 +30,11 @@ elim_trial = "semis"  # Change this to "finals" or "semis" depending on the tria
 
 ROOT = Path(__file__).resolve().parent.parent
 
-stats_path = ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / "summary_statistics.csv"
+# folder_name = f"SonyAIBO-{elim_trial}"
+
+folder_name = "Wafers-prelims"
+
+stats_path = ROOT / "analysis" / folder_name / "summary_statistics.csv"
 
 summary = pd.read_csv(stats_path)
 
@@ -38,7 +43,7 @@ numeric_columns = ["bandwidth", "sample_multiplier", "mean", "std", "max", "medi
 ranked = summary.sort_values(by=["mean", "stability_score", "median", "mode", "IQR", "range", "Q3", "Q2", "Q1", "std", "random_tiebreaker"], ascending=[False, False, False, False, True, True, False, False, False, True, False])
 
 # Load raw trials
-raw_path = ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / "raw_trials.csv"
+raw_path = ROOT / "analysis" / folder_name / "raw_trials.csv"
 raw = pd.read_csv(raw_path)
 
 # Select final configuration (change these)
@@ -74,14 +79,14 @@ plot_data = pd.DataFrame({
 
 plt.figure(figsize=(7,5))
 
-plot_points = plot_data.sample(
-    n=100,
-    random_state=42
-)
+# plot_points = plot_data.sample(
+#     n=100,
+#     random_state=42
+# )
 
 pt.RainCloud(
-    x="Method",
-    y="Accuracy",
+    x="Method", # type: ignore
+    y="Accuracy", # type: ignore
     data=plot_data,
     width_viol=0.6,
     width_box=0.15,
@@ -102,7 +107,7 @@ plt.title("Baseline vs Mosaic Accuracy Distribution")
 plt.tight_layout()
 
 plt.savefig(
-    ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / "raincloud_accuracy.png",
+    ROOT / "analysis" / folder_name / "raincloud_accuracy.png",
     dpi=300,
     bbox_inches="tight"
 )
@@ -117,8 +122,8 @@ improvement_data = pd.DataFrame({
 plt.figure(figsize=(7,5))
 
 pt.RainCloud(
-    x="Method",
-    y="Improvement",
+    x="Method", # type: ignore
+    y="Improvement", # type: ignore
     data=improvement_data,
     width_viol=0.6,
     width_box=0.15,
@@ -137,14 +142,14 @@ plt.title("Mosaic Improvement Distribution")
 plt.tight_layout()
 
 plt.savefig(
-    ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / "raincloud_improvement.png",
+    ROOT / "analysis" / folder_name / "raincloud_improvement.png",
     dpi=300,
     bbox_inches="tight"
 )
 
 # Wasserstein distance plot
 
-raw_data = ROOT / "experiments" / "SonyAIBO" / "Data" / "SonyAIBORobotSurface2_TRAIN.ts"
+raw_data = ROOT / "experiments" / "Wafer" / "Data" / "Wafer_TRAIN.ts"
 
 X_TRAIN, y_TRAIN = aibo_testing._preprocessing(raw_data)
 
@@ -161,7 +166,7 @@ best_index = scores.idxmax()
 best_seed = (int(selected.loc[best_index, "seed"]))
 
 
-_, _, synthetic_X, synthetic_y = aibo_testing._augmentation(X_TRAIN, y_TRAIN, median_seed, best_bandwidth, best_percentage)
+_, _, synthetic_X, synthetic_y = wafer_testing._augmentation(X_TRAIN, y_TRAIN, median_seed, best_bandwidth, best_percentage)
 
 classes = np.unique(y_TRAIN)
 
@@ -189,7 +194,7 @@ for cls in classes:
     plt.tight_layout()
 
     plt.savefig(
-            ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / f"class_{cls}_seed_{median_seed}_wasserstein.png",
+            ROOT / "analysis" / folder_name / f"class_{cls}_seed_{median_seed}_wasserstein.png",
         dpi=300,
         bbox_inches="tight"
     )
@@ -199,7 +204,7 @@ for cls in classes:
 seed_names = ["Median Accuracy", "Best Accuracy"]
 
 for index, seed in enumerate([median_seed, best_seed]):
-    _, _, synthetic_X, synthetic_y = aibo_testing._augmentation(X_TRAIN, y_TRAIN, seed, best_bandwidth, best_percentage)
+    _, _, synthetic_X, synthetic_y = wafer_testing._augmentation(X_TRAIN, y_TRAIN, seed, best_bandwidth, best_percentage)
     real_flat = X_TRAIN.reshape(len(X_TRAIN), -1)
     synthetic_flat = synthetic_X.reshape(len(synthetic_X), -1)
 
@@ -217,7 +222,7 @@ for index, seed in enumerate([median_seed, best_seed]):
     plt.title(f"Synthetic Sample Nearest Neighbor Distance\n" f"{seed_names[index]}")
 
     plt.savefig(
-        ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / f"nearest-neighbor-distance-{seed_names[index]}.png",
+        ROOT / "analysis" / folder_name / f"nearest-neighbor-distance-{seed_names[index]}.png",
         dpi=300,
         bbox_inches="tight"
     )
@@ -226,7 +231,7 @@ for index, seed in enumerate([median_seed, best_seed]):
 
 # Remove feature dimension if univariate
 
-_, _, synthetic_X, synthetic_y = aibo_testing._augmentation(X_TRAIN, y_TRAIN, median_seed, best_bandwidth, best_percentage)
+_, _, synthetic_X, synthetic_y = wafer_testing._augmentation(X_TRAIN, y_TRAIN, median_seed, best_bandwidth, best_percentage)
 real_series = X_TRAIN[:, :, 0]
 synthetic_series = synthetic_X[:, :, 0]
 
@@ -274,7 +279,7 @@ plt.legend()
 plt.tight_layout()
 
 plt.savefig(
-    ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / "spaghetti-plot-median-seed.png",
+    ROOT / "analysis" / folder_name / "spaghetti-plot-median-seed.png",
     dpi=300,
     bbox_inches="tight"
 )
@@ -322,7 +327,7 @@ plt.legend()
 plt.tight_layout()
 
 plt.savefig(
-    ROOT / "analysis" / f"SonyAIBO-{elim_trial}" / "autocorrelation-median-seed.png",
+    ROOT / "analysis" /  folder_name / "autocorrelation-median-seed.png",
     dpi=300,
     bbox_inches="tight"
 )

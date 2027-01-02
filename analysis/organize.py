@@ -22,7 +22,7 @@ start = time.perf_counter()
 
 ROOT = Path(__file__).resolve().parent.parent
 
-grid_path = ROOT / "experiments" / "SonyAIBO" / "elim-finals" / "grid_results.json"
+grid_path = ROOT / "experiments" / "Wafer" / "prelim" / "grid_results.json"
 
 with open(grid_path, "r") as f:
     grid_results = json.load(f)
@@ -39,7 +39,7 @@ with open(grid_path, "r") as f:
 bandwidths = [0.005, 0.003]
 sample_multipliers = [0.6, 1]
 
-folder_paths = ROOT / "experiments" / "SonyAIBO" / "elim-finals"
+folder_paths = ROOT / "experiments" /  "Wafer" / "prelim"
 
 raw_results = []
 missing = 0
@@ -116,7 +116,7 @@ summary = (df.groupby(group_columns)[metric].agg(["mean", "std", "min", "max", "
 
 summary["range"] = summary["max"] - summary["min"]
 
-quartiles = (df.groupby(group_columns)[metric].quantile([0.25, 0.50, 0.75]).unstack())
+quartiles = (df.groupby(group_columns)[metric].quantile([0.25, 0.50, 0.75]).unstack()) # type: ignore
 
 quartiles.columns = ["Q1", "Q2", "Q3"]
 quartiles["IQR"] = quartiles["Q3"] - quartiles["Q1"]
@@ -165,7 +165,7 @@ ascending_order = [
 
 summary = summary.sort_values(by=ranking_columns, ascending=ascending_order, na_position="last")
 
-output = ROOT / "analysis" / "SonyAIBO-finals"
+output = ROOT / "analysis" / "Wafers-prelims"
 
 df.to_csv(output / "raw_trials.csv", index=False)
 summary.to_csv(output / "summary_statistics.csv", index=False)
