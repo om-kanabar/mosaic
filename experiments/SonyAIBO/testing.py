@@ -19,22 +19,29 @@ import torch
 import torch.nn as nn
 from torch.utils.data import TensorDataset, DataLoader
 import json
+import os
+import random
 # import matplotlib.pyplot as plt
 
-def _select_seed(seed = None):
+def _select_seed(seed=None):
     if seed is None:
         seed = secrets.randbits(31)
 
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-   
+
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    
+
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
     return seed
 
 
@@ -75,7 +82,7 @@ def _augmentation(X, y, seed, bandwidth, percentage):
     synthetic_1 = Mosaic(X_class_1, 1, round(percentage*len(X_class_1)), bandwidth=bandwidth, random_seed=seed,)
     synthetic_2 = Mosaic(X_class_2, 1, round(percentage*len(X_class_2)), bandwidth=bandwidth, random_seed=seed)
 
-    synthetic_X = np.concatenate((synthetic_1, synthetic_2),axis=0)
+    synthetic_X = np.concatenate((synthetic_1, synthetic_2),axis=0) # type: ignore
     synthetic_y_1 = np.full(len(synthetic_1), 1)
     synthetic_y_2 = np.full(len(synthetic_2), 2)
 
@@ -155,7 +162,7 @@ def _train_model(model, dataset, seed):
 
         print(
             epoch,
-            loss.item()
+            loss.item() # type: ignore
         )
 
     return model
@@ -197,13 +204,13 @@ def _save_results(path, results):
         json.dump(results, file, indent=4)
 
 
-def _create_results(trial, seed, augment_accuracy, reg_accuracy, train_samples, test_samples, augmented_samples):
+def _create_results(trial, seed, augment_accuracy, reg_accuracy, train_samples, test_samples, augmented_samples, name = "SonyAIBORobotSurface2", batch_size = 8):
     return {
         "trial": trial,
         "seed": seed,
 
         "dataset": {
-            "name": "SonyAIBORobotSurface2",
+            "name": name,
             "train_samples": int(train_samples),
             "test_samples": int(test_samples),
             "augmented_train_samples": int(augmented_samples)
@@ -211,7 +218,7 @@ def _create_results(trial, seed, augment_accuracy, reg_accuracy, train_samples, 
 
         "training": {
             "epochs": 50,
-            "batch_size": 8,
+            "batch_size": batch_size,
             "optimizer": "Adam",
             "model": "TimeSeriesCNN"
         },
